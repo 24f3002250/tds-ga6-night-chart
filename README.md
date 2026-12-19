@@ -1,14 +1,17 @@
-# GA6 – Interactive chart revenue extraction
+# Revenue chart extraction (TDS GA6)
 
-This repo has the exact daily revenue values taken from an interactive "Daily revenue" line chart
-(assignment `2c00f9cdcf95c5f98bce734c`, dates D01–D12).
-
-- `report.json`: the assignment ID and each date code mapped to an exact whole-dollar revenue.
-- `extract.txt`: the scripts and steps used to produce it.
+This repo contains `report.json`: the exact daily revenue (whole US dollars) for every
+date code (D01–D12) shown on the interactive "Daily revenue" chart for assignment
+`51b441e34ab12ca8726311dd`.
 
 ## How it was produced
-The page's script includes the chart points inline. Each exact value appears only as a base64
-PNG image of digits, which the chart shows as its hover/click tooltip. I decoded these images,
-read the digits, and then checked the readings by machine:
-- every digit glyph is pixel-identical wherever the same digit appears;
-- each value matches the point's plotted height on the chart.
+
+- The chart page embeds its dataset inline in a JavaScript module. Each point's exact value
+  is not stored as a number; it is a small base64-encoded PNG that the tooltip displays when
+  a point is selected.
+- Each PNG was decoded and its digits read. To check the readings, each image was split
+  into glyph bitmaps by script: identical bitmaps always map to the same digit, and there
+  are exactly 10 distinct glyphs, one per digit. Each value also matches the height of its
+  point on the chart.
+- `extract.txt` contains the exact scripts and steps. The private chart URL is replaced by
+  `<CHART_URL>`.
